@@ -1,5 +1,12 @@
 "use strict";
 
+const express = require("express");
+const app = express();
+
+app.set("view engine", "ejs");
+app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
+
 // 英単語帳のデータ
 let vocab = [
   { id:1, word:"linguistics", meaning:"言語学", part:"名詞",
@@ -24,3 +31,11 @@ let vocab = [
     example:"Can you give me some context behind why you suddenly want a new phone?",
     derivatives:"contextual（形容詞）, contextually（副詞）" },
 ];
+
+// 一覧表示
+app.get("/vocab", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render("vocab", { data: vocab });
+});
+
+app.listen(8080, () => console.log("Example app listening on port 8080!"));

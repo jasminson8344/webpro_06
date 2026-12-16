@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>英単語帳</title>
+</head>
+<body>
+  <h2>英単語帳</h2>
+  <table>
+    <tr><th>ID</th><th>英単語</th><th>意味</th><th>品詞</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+    <tr>
+      <td><%= row.id %></td>
+      <td><a href="/vocab/<%= number %>"><%= row.word %></a></td>
+      <td><%= row.meaning %></td>
+      <td><%= row.part %></td>
+    </tr>
+    <% number += 1 %>
+    <% } %>
+  </table>
+</body>
+</html>
