@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>サッカー選手管理</title>
+</head>
+<body>
+  <h2>サッカー選手一覧</h2>
+  <table>
+    <tr><th>ID</th><th>選手名</th><th>所属チーム</th><th>ポジション</th><th>背番号</th><th>利き足</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+    <tr>
+      <td><%= row.id %></td>
+      <td><a href="/player/<%= number %>"><%= row.name %></a></td>
+      <td><%= row.team %></td>
+      <td><%= row.position %></td>
+      <td><%= row.number %></td>
+      <td><%= row.foot %></td>
+    </tr>
+    <% number += 1 %>
+    <% } %>
+  </table>
+  <a href="/player/create">新規登録</a>
+</body>
+</html>
