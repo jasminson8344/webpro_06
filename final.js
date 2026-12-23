@@ -62,6 +62,21 @@ let seven = [
   { id:36, name:"明治 ストロベリーチョコスティックパック", price:257.04, kcal:null, category:"菓子", area:"全国", rating:3 },
 ];
 
+// LoLのトップのキャラデータ（2026年12月時点で調べた内容）
+// type・difficulty: LoL公式サイトの表記
+// strong: 有利な相手、weak: 不利な相手（この8体の中で、U.GG パッチ26.24の勝率をもとに選んだ）
+// tips: 立ち回りのコツ（下書き。自分の経験で直す）
+let champion = [
+  { id:1, name:"ダリウス", lane:"Top", type:"ファイター / タンク", difficulty:"低", strong:"ランブル", weak:"ヨリック", tips:"攻撃を5回当てて出血を最大まで重ねると、攻撃力が大きく上がる" },
+  { id:2, name:"ヨリック", lane:"Top", type:"ファイター / タンク", difficulty:"中", strong:"ダリウス", weak:"グウェン", tips:"霧の乙女と同じ相手を攻撃して、追加ダメージを出す" },
+  { id:3, name:"エイトロックス", lane:"Top", type:"ファイター", difficulty:"中", strong:"ランブル", weak:"ダリウス", tips:"一定時間ごとに強くなる通常攻撃を当てて、体力を回復しながら戦う" },
+  { id:4, name:"アンベッサ", lane:"Top", type:"ファイター / アサシン", difficulty:"高", strong:"グウェン", weak:"ランブル", tips:"スキルのたびに短くダッシュし、強化された通常攻撃をはさむ" },
+  { id:5, name:"ランブル", lane:"Top", type:"ファイター / メイジ", difficulty:"高", strong:"アンベッサ", weak:"カミール", tips:"ヒートを50%以上に保ってスキルを強化し、100%にはしないようにする" },
+  { id:6, name:"ジャックス", lane:"Top", type:"ファイター", difficulty:"中", strong:"ヨリック", weak:"ランブル", tips:"通常攻撃を続けて攻撃速度を上げ、長めに殴り合う" },
+  { id:7, name:"カミール", lane:"Top", type:"ファイター / アサシン", difficulty:"中", strong:"ヨリック", weak:"ダリウス", tips:"Qの2回目は少し待ってから当てて、威力を上げる" },
+  { id:8, name:"グウェン", lane:"Top", type:"ファイター", difficulty:"中", strong:"ヨリック", weak:"アンベッサ", tips:"通常攻撃を当て続けて、体力を回復しながら戦う" },
+];
+
 // 一覧表示
 app.get("/player", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
