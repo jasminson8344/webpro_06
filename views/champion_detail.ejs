@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>LoLキャラ管理</title>
+</head>
+<body>
+  <h2>LoLキャラの詳細</h2>
+  <table>
+    <tr><th>ID</th><td><%= data.id %></td></tr>
+    <tr><th>キャラ名</th><td><%= data.name %></td></tr>
+    <tr><th>レーン</th><td><%= data.lane %></td></tr>
+    <tr><th>タイプ</th><td><%= data.type %></td></tr>
+    <tr><th>難易度</th><td><%= data.difficulty %></td></tr>
+    <tr><th>有利な相手</th><td><%= data.strong %></td></tr>
+    <tr><th>不利な相手</th><td><%= data.weak %></td></tr>
+    <tr><th>立ち回りのコツ</th><td><%= data.tips %></td></tr>
+  </table>
+  <a href="/champion/edit/<%= number %>">編集</a>
+  <a href="/champion/delete/<%= number %>">削除</a>
+</body>
+</html>

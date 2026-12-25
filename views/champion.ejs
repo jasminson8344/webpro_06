@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>LoLキャラ管理</title>
+</head>
+<body>
+  <h2>LoLキャラ一覧</h2>
+  <table>
+    <tr><th>ID</th><th>キャラ名</th><th>レーン</th><th>タイプ</th><th>難易度</th><th>有利な相手</th><th>不利な相手</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+    <tr>
+      <td><%= row.id %></td>
+      <td><a href="/champion/<%= number %>"><%= row.name %></a></td>
+      <td><%= row.lane %></td>
+      <td><%= row.type %></td>
+      <td><%= row.difficulty %></td>
+      <td><%= row.strong %></td>
+      <td><%= row.weak %></td>
+    </tr>
+    <% number += 1 %>
+    <% } %>
+  </table>
+  <a href="/champion/create">新規登録</a>
+</body>
+</html>

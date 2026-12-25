@@ -77,10 +77,197 @@ let champion = [
   { id:8, name:"グウェン", lane:"Top", type:"ファイター", difficulty:"中", strong:"ヨリック", weak:"アンベッサ", tips:"通常攻撃を当て続けて、体力を回復しながら戦う" },
 ];
 
+// ---------- 3つのアプリで共通して使う関数 ----------
+
+// 新しいデータの id を決める（最後のデータの id + 1。データが0件なら1）
+// 「配列の長さ + 1」だと、削除したあとに同じ id が2つできることがある
+function nextId(data) {
+  if( data.length === 0 ) return 1;
+  return data[data.length - 1].id + 1;
+}
+
+// フォームの文字列を数値にする。空欄のときは null にする
+function toNumberOrNull(text) {
+  if( text === "" ) return null;
+  return Number( text );
+}
+
+// ---------- サッカー選手管理（/player） ----------
+
 // 一覧表示
 app.get("/player", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render("player", { data: player });
+});
+
+// 追加画面の表示（/player/:number より前に書く）
+app.get("/player/create", (req, res) => {
+  res.redirect("/public/player_new.html");
+});
+
+// 追加
+app.post("/player", (req, res) => {
+  const newdata = {
+    id: nextId( player ),
+    name: req.body.name,
+    team: req.body.team,
+    position: req.body.position,
+    number: Number( req.body.number ),
+    foot: req.body.foot
+  };
+  player.push( newdata );
+  res.render("player", { data: player });
+});
+
+// 詳細表示
+app.get("/player/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = player[ number ];
+  res.render("player_detail", { number: number, data: detail });
+});
+
+// 編集画面の表示
+app.get("/player/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = player[ number ];
+  res.render("player_edit", { number: number, data: detail });
+});
+
+// 更新
+app.post("/player/update/:number", (req, res) => {
+  const number = req.params.number;
+  player[ number ].name = req.body.name;
+  player[ number ].team = req.body.team;
+  player[ number ].position = req.body.position;
+  player[ number ].number = Number( req.body.number );
+  player[ number ].foot = req.body.foot;
+  res.redirect("/player");
+});
+
+// 削除
+app.get("/player/delete/:number", (req, res) => {
+  player.splice( req.params.number, 1 );
+  res.redirect("/player");
+});
+
+// ---------- セブン‐イレブン商品管理（/7-11） ----------
+
+// 一覧表示
+app.get("/7-11", (req, res) => {
+  res.render("seven", { data: seven });
+});
+
+// 追加画面の表示（/7-11/:number より前に書く）
+app.get("/7-11/create", (req, res) => {
+  res.redirect("/public/seven_new.html");
+});
+
+// 追加
+app.post("/7-11", (req, res) => {
+  const newdata = {
+    id: nextId( seven ),
+    name: req.body.name,
+    price: Number( req.body.price ),
+    kcal: toNumberOrNull( req.body.kcal ),
+    category: req.body.category,
+    area: req.body.area,
+    rating: toNumberOrNull( req.body.rating )
+  };
+  seven.push( newdata );
+  res.render("seven", { data: seven });
+});
+
+// 詳細表示
+app.get("/7-11/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = seven[ number ];
+  res.render("seven_detail", { number: number, data: detail });
+});
+
+// 編集画面の表示
+app.get("/7-11/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = seven[ number ];
+  res.render("seven_edit", { number: number, data: detail });
+});
+
+// 更新
+app.post("/7-11/update/:number", (req, res) => {
+  const number = req.params.number;
+  seven[ number ].name = req.body.name;
+  seven[ number ].price = Number( req.body.price );
+  seven[ number ].kcal = toNumberOrNull( req.body.kcal );
+  seven[ number ].category = req.body.category;
+  seven[ number ].area = req.body.area;
+  seven[ number ].rating = toNumberOrNull( req.body.rating );
+  res.redirect("/7-11");
+});
+
+// 削除
+app.get("/7-11/delete/:number", (req, res) => {
+  seven.splice( req.params.number, 1 );
+  res.redirect("/7-11");
+});
+
+// ---------- LoLキャラ管理（/champion） ----------
+
+// 一覧表示
+app.get("/champion", (req, res) => {
+  res.render("champion", { data: champion });
+});
+
+// 追加画面の表示（/champion/:number より前に書く）
+app.get("/champion/create", (req, res) => {
+  res.redirect("/public/champion_new.html");
+});
+
+// 追加
+app.post("/champion", (req, res) => {
+  const newdata = {
+    id: nextId( champion ),
+    name: req.body.name,
+    lane: req.body.lane,
+    type: req.body.type,
+    difficulty: req.body.difficulty,
+    strong: req.body.strong,
+    weak: req.body.weak,
+    tips: req.body.tips
+  };
+  champion.push( newdata );
+  res.render("champion", { data: champion });
+});
+
+// 詳細表示
+app.get("/champion/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = champion[ number ];
+  res.render("champion_detail", { number: number, data: detail });
+});
+
+// 編集画面の表示
+app.get("/champion/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = champion[ number ];
+  res.render("champion_edit", { number: number, data: detail });
+});
+
+// 更新
+app.post("/champion/update/:number", (req, res) => {
+  const number = req.params.number;
+  champion[ number ].name = req.body.name;
+  champion[ number ].lane = req.body.lane;
+  champion[ number ].type = req.body.type;
+  champion[ number ].difficulty = req.body.difficulty;
+  champion[ number ].strong = req.body.strong;
+  champion[ number ].weak = req.body.weak;
+  champion[ number ].tips = req.body.tips;
+  res.redirect("/champion");
+});
+
+// 削除
+app.get("/champion/delete/:number", (req, res) => {
+  champion.splice( req.params.number, 1 );
+  res.redirect("/champion");
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

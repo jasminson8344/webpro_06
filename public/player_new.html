@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>サッカー選手管理</title>
+</head>
+<body>
+  <h2>サッカー選手の新規登録</h2>
+  <form action="/player" method="post">
+    <p><label>選手名: <input type="text" name="name" required></label></p>
+    <p><label>所属チーム: <input type="text" name="team" required></label></p>
+    <p><label>ポジション:
+      <select name="position">
+        <option>GK</option>
+        <option>DF</option>
+        <option>MF</option>
+        <option>FW</option>
+      </select>
+    </label></p>
+    <p><label>背番号: <input type="number" name="number" min="1" required></label></p>
+    <p><label>利き足:
+      <select name="foot">
+        <option>右</option>
+        <option>左</option>
+        <option>両</option>
+      </select>
+    </label></p>
+    <input type="submit" value="登録">
+  </form>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>LoLキャラ管理</title>
+</head>
+<body>
+  <h2>LoLキャラの新規登録</h2>
+  <form action="/champion" method="post">
+    <p><label>キャラ名: <input type="text" name="name" required></label></p>
+    <p><label>レーン:
+      <select name="lane">
+        <option>Top</option>
+        <option>Jungle</option>
+        <option>Mid</option>
+        <option>ADC</option>
+        <option>Support</option>
+      </select>
+    </label></p>
+    <p><label>タイプ: <input type="text" name="type" required></label></p>
+    <p><label>難易度:
+      <select name="difficulty">
+        <option>低</option>
+        <option>中</option>
+        <option>高</option>
+      </select>
+    </label></p>
+    <p><label>有利な相手: <input type="text" name="strong"></label></p>
+    <p><label>不利な相手: <input type="text" name="weak"></label></p>
+    <p><label>立ち回りのコツ: <textarea name="tips" rows="3" cols="50"></textarea></label></p>
+    <input type="submit" value="登録">
+  </form>
+</body>
+</html>

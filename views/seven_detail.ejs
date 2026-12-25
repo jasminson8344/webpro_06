@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>セブン‐イレブン商品管理</title>
+</head>
+<body>
+  <h2>セブン‐イレブン商品の詳細</h2>
+  <table>
+    <tr><th>ID</th><td><%= data.id %></td></tr>
+    <tr><th>商品名</th><td><%= data.name %></td></tr>
+    <tr><th>税込価格（円）</th><td><%= data.price %></td></tr>
+    <tr><th>カロリー（kcal）</th><td><%= data.kcal %></td></tr>
+    <tr><th>カテゴリー</th><td><%= data.category %></td></tr>
+    <tr><th>販売地域</th><td><%= data.area %></td></tr>
+    <tr><th>自分の評価（1〜5）</th><td><%= data.rating %></td></tr>
+  </table>
+  <a href="/7-11/edit/<%= number %>">編集</a>
+  <a href="/7-11/delete/<%= number %>">削除</a>
+</body>
+</html>

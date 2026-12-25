@@ -70,36 +70,35 @@ stateDiagram-v2
 ## 3. リソースごとの機能の詳細
 
 この章では、リソースごとに受け取るもの・すること・表示するものを示す。
-※ テンプレート（.ejs）とHTMLのファイル名は仮。プログラムを書いたあとに合わせて直す。
 
 ### 3.1 一覧表示（GET /player）
 - 受け取るもの：なし
 - すること：配列 `player` をそのまま渡す
-- 表示するもの：`player.ejs`（仮）。全データを表で表示し、name（選手名） を詳細ページ `/player/:number` へのリンクにする。表の下に「新規登録」リンク（`/player/create`）を置く
+- 表示するもの：`player.ejs`。全データを表で表示し、name（選手名） を詳細ページ `/player/:number` へのリンクにする。表の下に「新規登録」リンク（`/player/create`）を置く
 
 ### 3.2 追加画面の表示（GET /player/create）
 - 受け取るもの：なし
 - すること：追加用のフォームへリダイレクトする
-- 表示するもの：`/public/player_new.html`（仮）。name・team・position・number・foot の入力欄と登録ボタンがあるフォーム。送信先は `POST /player`
+- 表示するもの：`/public/player_new.html`。name・team・position・number・foot の入力欄と登録ボタンがあるフォーム。送信先は `POST /player`
 
 ### 3.3 追加（POST /player）
 - 受け取るもの：フォームの値 `req.body`（name・team・position・number・foot）
-- すること：`id` を「配列の長さ + 1」で決め、新しいデータとして配列 `player` の最後に追加する
-- 表示するもの：`player.ejs`（仮）で一覧を表示する
+- すること：`id` を「最後のデータの id + 1」（データが0件なら1）で決める。number はフォームから文字列で届くので数値に変換する。新しいデータとして配列 `player` の最後に追加する
+- 表示するもの：`player.ejs`で一覧を表示する
 
 ### 3.4 詳細表示（GET /player/:number）
 - 受け取るもの：URLの番号 `req.params.number`
 - すること：配列 `player` の `number` 番目のデータを取り出す
-- 表示するもの：`player_detail.ejs`（仮）。そのデータの全項目と、「編集」リンク（`/player/edit/:number`）、「削除」リンク（`/player/delete/:number`）
+- 表示するもの：`player_detail.ejs`。そのデータの全項目と、「編集」リンク（`/player/edit/:number`）、「削除」リンク（`/player/delete/:number`）
 
 ### 3.5 編集画面の表示（GET /player/edit/:number）
 - 受け取るもの：URLの番号 `req.params.number`
 - すること：配列 `player` の `number` 番目のデータを取り出す
-- 表示するもの：`player_edit.ejs`（仮）。今の値が入った状態の入力欄と更新ボタン。送信先は `POST /player/update/:number`
+- 表示するもの：`player_edit.ejs`。今の値が入った状態の入力欄と更新ボタン。送信先は `POST /player/update/:number`
 
 ### 3.6 更新（POST /player/update/:number）
 - 受け取るもの：URLの番号 `req.params.number` と、フォームの値 `req.body`（name・team・position・number・foot）
-- すること：配列 `player` の `number` 番目のデータの各項目を、フォームの値で書き換える
+- すること：配列 `player` の `number` 番目のデータの各項目を、フォームの値で書き換える。数値の項目の扱いは 3.3 と同じ
 - 表示するもの：`/player` へリダイレクトして一覧を表示する
 
 ### 3.7 削除（GET /player/delete/:number）

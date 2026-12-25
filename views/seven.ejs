@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>セブン‐イレブン商品管理</title>
+</head>
+<body>
+  <h2>セブン‐イレブン商品一覧</h2>
+  <table>
+    <tr><th>ID</th><th>商品名</th><th>税込価格（円）</th><th>カロリー（kcal）</th><th>カテゴリー</th><th>販売地域</th><th>自分の評価（1〜5）</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+    <tr>
+      <td><%= row.id %></td>
+      <td><a href="/7-11/<%= number %>"><%= row.name %></a></td>
+      <td><%= row.price %></td>
+      <td><%= row.kcal %></td>
+      <td><%= row.category %></td>
+      <td><%= row.area %></td>
+      <td><%= row.rating %></td>
+    </tr>
+    <% number += 1 %>
+    <% } %>
+  </table>
+  <a href="/7-11/create">新規登録</a>
+</body>
+</html>

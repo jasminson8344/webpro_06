@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>サッカー選手管理</title>
+</head>
+<body>
+  <h2>サッカー選手の編集</h2>
+  <form action="/player/update/<%= number %>" method="post">
+    <p><label>選手名: <input type="text" name="name" value="<%= data.name %>" required></label></p>
+    <p><label>所属チーム: <input type="text" name="team" value="<%= data.team %>" required></label></p>
+    <p><label>ポジション:
+      <select name="position">
+        <% for( let item of ["GK", "DF", "MF", "FW"] ) { %>
+        <option <% if( item === data.position ) { %>selected<% } %>><%= item %></option>
+        <% } %>
+      </select>
+    </label></p>
+    <p><label>背番号: <input type="number" name="number" value="<%= data.number %>" min="1" required></label></p>
+    <p><label>利き足:
+      <select name="foot">
+        <% for( let item of ["右", "左", "両"] ) { %>
+        <option <% if( item === data.foot ) { %>selected<% } %>><%= item %></option>
+        <% } %>
+      </select>
+    </label></p>
+    <input type="submit" value="更新">
+  </form>
+</body>
+</html>
