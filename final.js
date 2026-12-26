@@ -144,6 +144,13 @@ app.post("/player/update/:number", (req, res) => {
   res.redirect("/player");
 });
 
+// 削除の確認画面の表示（ここではまだ消さない）
+app.get("/player/confirm/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = player[ number ];
+  res.render("player_confirm", { number: number, data: detail });
+});
+
 // 削除
 app.get("/player/delete/:number", (req, res) => {
   player.splice( req.params.number, 1 );
@@ -201,6 +208,13 @@ app.post("/7-11/update/:number", (req, res) => {
   seven[ number ].area = req.body.area;
   seven[ number ].rating = toNumberOrNull( req.body.rating );
   res.redirect("/7-11");
+});
+
+// 削除の確認画面の表示（ここではまだ消さない）
+app.get("/7-11/confirm/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = seven[ number ];
+  res.render("seven_confirm", { number: number, data: detail });
 });
 
 // 削除
@@ -262,6 +276,13 @@ app.post("/champion/update/:number", (req, res) => {
   champion[ number ].weak = req.body.weak;
   champion[ number ].tips = req.body.tips;
   res.redirect("/champion");
+});
+
+// 削除の確認画面の表示（ここではまだ消さない）
+app.get("/champion/confirm/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = champion[ number ];
+  res.render("champion_confirm", { number: number, data: detail });
 });
 
 // 削除

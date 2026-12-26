@@ -29,6 +29,7 @@ stateDiagram-v2
     state "/champion/create" as create
     state "/champion/:number" as detail
     state "/champion/edit/:number" as edit
+    state "/champion/confirm/:number" as confirm
     state "/champion/delete/:number" as remove
 
     [*] --> list
@@ -37,7 +38,9 @@ stateDiagram-v2
     create --> list : 登録
     detail --> edit : 編集
     edit --> list : 更新
-    detail --> remove : 削除
+    detail --> confirm : 削除
+    confirm --> remove : 削除する
+    confirm --> detail : やめる
     remove --> list : 削除完了
 ```
 
@@ -53,6 +56,7 @@ stateDiagram-v2
 | 詳細表示 | GET | /champion/:number |
 | 編集画面の表示 | GET | /champion/edit/:number |
 | 更新 | POST | /champion/update/:number |
+| 削除の確認画面の表示 | GET | /champion/confirm/:number |
 | 削除 | GET | /champion/delete/:number |
 
 `:number` には、配列 `champion` の何番目のデータか（0から数える添字）が入る。`id` の値ではない。
@@ -91,7 +95,7 @@ stateDiagram-v2
 ### 3.4 詳細表示（GET /champion/:number）
 - 受け取るもの：URLの番号 `req.params.number`
 - すること：配列 `champion` の `number` 番目のデータを取り出す
-- 表示するもの：`champion_detail.ejs`。そのデータの全項目と、「編集」リンク（`/champion/edit/:number`）、「削除」リンク（`/champion/delete/:number`）
+- 表示するもの：`champion_detail.ejs`。そのデータの全項目と、「編集」リンク（`/champion/edit/:number`）、「削除」リンク（`/champion/confirm/:number`）
 
 ### 3.5 編集画面の表示（GET /champion/edit/:number）
 - 受け取るもの：URLの番号 `req.params.number`
@@ -103,7 +107,12 @@ stateDiagram-v2
 - すること：配列 `champion` の `number` 番目のデータの各項目を、フォームの値で書き換える
 - 表示するもの：`/champion` へリダイレクトして一覧を表示する
 
-### 3.7 削除（GET /champion/delete/:number）
+### 3.7 削除の確認画面の表示（GET /champion/confirm/:number）
+- 受け取るもの：URLの番号 `req.params.number`
+- すること：配列 `champion` の `number` 番目のデータを取り出す。ここではまだ消さない
+- 表示するもの：`champion_confirm.ejs`。消すデータの id と name（キャラ名）、「削除する」リンク（`/champion/delete/:number`）、「やめる」リンク（詳細ページ `/champion/:number` に戻る）
+
+### 3.8 削除（GET /champion/delete/:number）
 - 受け取るもの：URLの番号 `req.params.number`
 - すること：配列 `champion` から `number` 番目のデータを1件取り除く（`splice`）
 - 表示するもの：`/champion` へリダイレクトして一覧を表示する

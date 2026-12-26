@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>LoLキャラ管理</title>
+</head>
+<body>
+  <h2>LoLキャラの削除の確認</h2>
+  <p>次のデータを本当に消しますか？</p>
+  <table>
+    <tr><th>ID</th><td><%= data.id %></td></tr>
+    <tr><th>キャラ名</th><td><%= data.name %></td></tr>
+  </table>
+  <a href="/champion/delete/<%= number %>">削除する</a>
+  <a href="/champion/<%= number %>">やめる</a>
+</body>
+</html>

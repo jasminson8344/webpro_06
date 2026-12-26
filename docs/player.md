@@ -27,6 +27,7 @@ stateDiagram-v2
     state "/player/create" as create
     state "/player/:number" as detail
     state "/player/edit/:number" as edit
+    state "/player/confirm/:number" as confirm
     state "/player/delete/:number" as remove
 
     [*] --> list
@@ -35,7 +36,9 @@ stateDiagram-v2
     create --> list : 登録
     detail --> edit : 編集
     edit --> list : 更新
-    detail --> remove : 削除
+    detail --> confirm : 削除
+    confirm --> remove : 削除する
+    confirm --> detail : やめる
     remove --> list : 削除完了
 ```
 
@@ -51,6 +54,7 @@ stateDiagram-v2
 | 詳細表示 | GET | /player/:number |
 | 編集画面の表示 | GET | /player/edit/:number |
 | 更新 | POST | /player/update/:number |
+| 削除の確認画面の表示 | GET | /player/confirm/:number |
 | 削除 | GET | /player/delete/:number |
 
 `:number` には、配列 `player` の何番目のデータか（0から数える添字）が入る。`id` の値ではない。
@@ -89,7 +93,7 @@ stateDiagram-v2
 ### 3.4 詳細表示（GET /player/:number）
 - 受け取るもの：URLの番号 `req.params.number`
 - すること：配列 `player` の `number` 番目のデータを取り出す
-- 表示するもの：`player_detail.ejs`。そのデータの全項目と、「編集」リンク（`/player/edit/:number`）、「削除」リンク（`/player/delete/:number`）
+- 表示するもの：`player_detail.ejs`。そのデータの全項目と、「編集」リンク（`/player/edit/:number`）、「削除」リンク（`/player/confirm/:number`）
 
 ### 3.5 編集画面の表示（GET /player/edit/:number）
 - 受け取るもの：URLの番号 `req.params.number`
@@ -101,7 +105,12 @@ stateDiagram-v2
 - すること：配列 `player` の `number` 番目のデータの各項目を、フォームの値で書き換える。数値の項目の扱いは 3.3 と同じ
 - 表示するもの：`/player` へリダイレクトして一覧を表示する
 
-### 3.7 削除（GET /player/delete/:number）
+### 3.7 削除の確認画面の表示（GET /player/confirm/:number）
+- 受け取るもの：URLの番号 `req.params.number`
+- すること：配列 `player` の `number` 番目のデータを取り出す。ここではまだ消さない
+- 表示するもの：`player_confirm.ejs`。消すデータの id と name（選手名）、「削除する」リンク（`/player/delete/:number`）、「やめる」リンク（詳細ページ `/player/:number` に戻る）
+
+### 3.8 削除（GET /player/delete/:number）
 - 受け取るもの：URLの番号 `req.params.number`
 - すること：配列 `player` から `number` 番目のデータを1件取り除く（`splice`）
 - 表示するもの：`/player` へリダイレクトして一覧を表示する
