@@ -1,0 +1,58 @@
+/* final.js の3つのアプリ（/player・/7-11・/champion）で共通して使う見た目 */
+
+/* ページ全体 */
+body {
+    margin: 24px;
+    color: #333333;
+    font-family: sans-serif;
+}
+
+/* 見出し */
+h2 {
+    padding-bottom: 8px;
+    border-bottom: 2px solid #2f5d8a;
+}
+
+/* 表 */
+table {
+    margin-bottom: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px 12px;
+    border: 1px solid #c0c0c0;
+    text-align: left;
+}
+
+th {
+    background-color: #e8eef4;
+}
+
+/* 入力欄 */
+input, select, textarea {
+    padding: 6px;
+    font-size: 16px;
+}
+
+/* ボタン（登録・更新のボタンと，class="button" を付けたリンク） */
+.button {
+    display: inline-block;
+    margin: 0 8px 12px 0;
+    padding: 8px 16px;
+    border: 1px solid #2f5d8a;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #2f5d8a;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #e8eef4;
+}
+
+/* 「削除する」だけは，押すとデータが消えるので文字を赤くする */
+.delete {
+    color: #c0392b;
+}

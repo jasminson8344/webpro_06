@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>サッカー選手管理</title>
+  <link rel="stylesheet" href="/public/final.css">
 </head>
 <body>
   <h2>サッカー選手の詳細</h2>
@@ -14,8 +15,8 @@
     <tr><th>背番号</th><td><%= data.number %></td></tr>
     <tr><th>利き足</th><td><%= data.foot %></td></tr>
   </table>
-  <a href="/player/edit/<%= number %>">編集</a>
-  <a href="/player/confirm/<%= number %>">削除</a>
-  <a href="/player">一覧に戻る</a>
+  <a class="button" href="/player/edit/<%= number %>">編集</a>
+  <a class="button" href="/player/confirm/<%= number %>">削除</a>
+  <a class="button" href="/player">一覧に戻る</a>
 </body>
 </html>

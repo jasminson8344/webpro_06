@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>LoLキャラ管理</title>
+  <link rel="stylesheet" href="/public/final.css">
 </head>
 <body>
   <h2>LoLキャラの詳細</h2>
@@ -16,8 +17,8 @@
     <tr><th>不利な相手</th><td><%= data.weak %></td></tr>
     <tr><th>立ち回りのコツ</th><td><%= data.tips %></td></tr>
   </table>
-  <a href="/champion/edit/<%= number %>">編集</a>
-  <a href="/champion/confirm/<%= number %>">削除</a>
-  <a href="/champion">一覧に戻る</a>
+  <a class="button" href="/champion/edit/<%= number %>">編集</a>
+  <a class="button" href="/champion/confirm/<%= number %>">削除</a>
+  <a class="button" href="/champion">一覧に戻る</a>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>LoLキャラ管理</title>
+  <link rel="stylesheet" href="/public/final.css">
 </head>
 <body>
   <h2>LoLキャラの削除の確認</h2>
@@ -11,7 +12,7 @@
     <tr><th>ID</th><td><%= data.id %></td></tr>
     <tr><th>キャラ名</th><td><%= data.name %></td></tr>
   </table>
-  <a href="/champion/delete/<%= number %>">削除する</a>
-  <a href="/champion/<%= number %>">やめる</a>
+  <a class="button delete" href="/champion/delete/<%= number %>">削除する</a>
+  <a class="button" href="/champion/<%= number %>">やめる</a>
 </body>
 </html>

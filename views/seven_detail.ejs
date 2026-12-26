@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>セブン‐イレブン商品管理</title>
+  <link rel="stylesheet" href="/public/final.css">
 </head>
 <body>
   <h2>セブン‐イレブン商品の詳細</h2>
@@ -15,8 +16,8 @@
     <tr><th>販売地域</th><td><%= data.area %></td></tr>
     <tr><th>自分の評価（1〜5）</th><td><%= data.rating %></td></tr>
   </table>
-  <a href="/7-11/edit/<%= number %>">編集</a>
-  <a href="/7-11/confirm/<%= number %>">削除</a>
-  <a href="/7-11">一覧に戻る</a>
+  <a class="button" href="/7-11/edit/<%= number %>">編集</a>
+  <a class="button" href="/7-11/confirm/<%= number %>">削除</a>
+  <a class="button" href="/7-11">一覧に戻る</a>
 </body>
 </html>

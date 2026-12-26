@@ -200,7 +200,8 @@ app.post("/player", (req, res) => {
     foot: req.body.foot
   };
   player.push( newdata );
-  res.render("player", { data: player });
+  // 再読み込みで二重に登録されないように、一覧へ移動させる
+  res.redirect("/player");
 });
 
 // 詳細表示
@@ -286,7 +287,8 @@ app.post("/7-11", (req, res) => {
     rating: toNumberOrNull( req.body.rating )
   };
   seven.push( newdata );
-  res.render("seven", { data: seven });
+  // 再読み込みで二重に登録されないように、一覧へ移動させる
+  res.redirect("/7-11");
 });
 
 // 詳細表示
@@ -374,7 +376,8 @@ app.post("/champion", (req, res) => {
     tips: req.body.tips
   };
   champion.push( newdata );
-  res.render("champion", { data: champion });
+  // 再読み込みで二重に登録されないように、一覧へ移動させる
+  res.redirect("/champion");
 });
 
 // 詳細表示
