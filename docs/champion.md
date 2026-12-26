@@ -66,6 +66,8 @@ stateDiagram-v2
 
 削除では，すぐにデータを消さず，確認画面をはさむ．「やめる」を選ぶと，データを消さずに詳細へ戻る．「削除する」を選ぶと `/champion/delete/:number` でデータを消す．このURLは画面を表示せず，すぐに一覧へ移る．
 
+追加・詳細・編集の画面には，一覧（`/champion`）へ移る「一覧に戻る」リンクも置いている．このリンクは，矢印が増えて見づらくなるため，図には載せていない．
+
 ### 3.2 HTTPメソッドとリソース名
 
 各機能で使うHTTPメソッドとリソース名を次の表に示す．
@@ -124,6 +126,8 @@ stateDiagram-v2
 
 一覧で選んだキャラの番号は，詳細・編集・更新・削除の確認・削除のURLに引き継がれる．そのため，途中でほかのデータが削除されなければ，どの画面でも同じデータを扱える．
 
+`:number` を使う5つの機能（詳細表示・編集画面の表示・更新・削除の確認画面の表示・削除）は，はじめに，その番号のデータが配列 `champion` にあるかを関数 `hasNumber` で確かめる．URLは利用者が自由に書きかえられるので，大きすぎる番号（例：`/champion/999`）や文字（例：`/champion/delete/abc`）が届くことがあるためである．データがないときは，何も変更せず，`/champion` へリダイレクトして一覧を表示する．`hasNumber` は `final.js` にあり，3つのアプリで共通して使う．
+
 ### 4.1 一覧表示（GET /champion）
 - パラメータ：なし
 - すること：配列 `champion` をそのまま渡す
@@ -132,7 +136,7 @@ stateDiagram-v2
 ### 4.2 追加画面の表示（GET /champion/create）
 - パラメータ：なし
 - すること：追加用のフォームへリダイレクトする
-- 表示するもの：`/public/champion_new.html`．name・lane・type・difficulty・strong・weak・tips の入力欄と登録ボタンがあるフォーム．送信先は `POST /champion`
+- 表示するもの：`/public/champion_new.html`．name・lane・type・difficulty・strong・weak・tips の入力欄と登録ボタンがあるフォーム．送信先は `POST /champion`．フォームの下に「一覧に戻る」リンク（`/champion`）を置く
 
 ### 4.3 追加（POST /champion）
 - パラメータ：リクエストボディ `req.body`（項目は下の表）
@@ -155,8 +159,8 @@ stateDiagram-v2
 
 ### 4.4 詳細表示（GET /champion/:number）
 - パラメータ：パスパラメータ `req.params.number`（下の表）
-- すること：配列 `champion` の `number` 番目のデータを取り出す
-- 表示するもの：`champion_detail.ejs`．そのデータの全項目と，「編集」リンク（`/champion/edit/:number`），「削除」リンク（`/champion/confirm/:number`）
+- すること：配列 `champion` の `number` 番目のデータを取り出す．番号のデータがないときは，一覧へリダイレクトする
+- 表示するもの：`champion_detail.ejs`．そのデータの全項目と，「編集」リンク（`/champion/edit/:number`），「削除」リンク（`/champion/confirm/:number`），「一覧に戻る」リンク（`/champion`）
 
 詳細表示で使うパラメータを次の表に示す．
 
@@ -168,8 +172,8 @@ stateDiagram-v2
 
 ### 4.5 編集画面の表示（GET /champion/edit/:number）
 - パラメータ：パスパラメータ `req.params.number`（下の表）
-- すること：配列 `champion` の `number` 番目のデータを取り出す
-- 表示するもの：`champion_edit.ejs`．今の値が入った状態の入力欄と更新ボタン．送信先は `POST /champion/update/:number`
+- すること：配列 `champion` の `number` 番目のデータを取り出す．番号のデータがないときは，一覧へリダイレクトする
+- 表示するもの：`champion_edit.ejs`．今の値が入った状態の入力欄と更新ボタン．送信先は `POST /champion/update/:number`．フォームの下に「一覧に戻る」リンク（`/champion`）を置く
 
 編集画面の表示で使うパラメータを次の表に示す．
 
@@ -181,7 +185,7 @@ stateDiagram-v2
 
 ### 4.6 更新（POST /champion/update/:number）
 - パラメータ：パスパラメータ `req.params.number` と，リクエストボディ `req.body`（項目は下の表）
-- すること：配列 `champion` の `number` 番目のデータの各項目を，フォームの値で書き換える
+- すること：配列 `champion` の `number` 番目のデータの各項目を，フォームの値で書き換える．番号のデータがないときは，何も書き換えない
 - 表示するもの：`/champion` へリダイレクトして一覧を表示する
 
 更新で送られるパラメータを次の表に示す．`:number` だけはURLに入り，ほかはフォームから送られる．
@@ -201,7 +205,7 @@ stateDiagram-v2
 
 ### 4.7 削除の確認画面の表示（GET /champion/confirm/:number）
 - パラメータ：パスパラメータ `req.params.number`（下の表）
-- すること：配列 `champion` の `number` 番目のデータを取り出す．ここではまだ消さない
+- すること：配列 `champion` の `number` 番目のデータを取り出す．ここではまだ消さない．番号のデータがないときは，一覧へリダイレクトする
 - 表示するもの：`champion_confirm.ejs`．消すデータの id と name（キャラ名），「削除する」リンク（`/champion/delete/:number`），「やめる」リンク（詳細ページ `/champion/:number` に戻る）
 
 削除の確認画面の表示で使うパラメータを次の表に示す．
@@ -214,7 +218,7 @@ stateDiagram-v2
 
 ### 4.8 削除（GET /champion/delete/:number）
 - パラメータ：パスパラメータ `req.params.number`（下の表）
-- すること：配列 `champion` から `number` 番目のデータを1件取り除く（`splice`）
+- すること：配列 `champion` から `number` 番目のデータを1件取り除く（`splice`）．番号のデータがないときは，何も取り除かない
 - 表示するもの：`/champion` へリダイレクトして一覧を表示する
 
 削除で使うパラメータを次の表に示す．

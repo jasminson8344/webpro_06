@@ -64,6 +64,8 @@ stateDiagram-v2
 
 削除では，すぐにデータを消さず，確認画面をはさむ．「やめる」を選ぶと，データを消さずに詳細へ戻る．「削除する」を選ぶと `/player/delete/:number` でデータを消す．このURLは画面を表示せず，すぐに一覧へ移る．
 
+追加・詳細・編集の画面には，一覧（`/player`）へ移る「一覧に戻る」リンクも置いている．このリンクは，矢印が増えて見づらくなるため，図には載せていない．
+
 ### 3.2 HTTPメソッドとリソース名
 
 各機能で使うHTTPメソッドとリソース名を次の表に示す．
@@ -122,6 +124,8 @@ stateDiagram-v2
 
 一覧で選んだ選手の番号は，詳細・編集・更新・削除の確認・削除のURLに引き継がれる．そのため，途中でほかのデータが削除されなければ，どの画面でも同じデータを扱える．
 
+`:number` を使う5つの機能（詳細表示・編集画面の表示・更新・削除の確認画面の表示・削除）は，はじめに，その番号のデータが配列 `player` にあるかを関数 `hasNumber` で確かめる．URLは利用者が自由に書きかえられるので，大きすぎる番号（例：`/player/999`）や文字（例：`/player/delete/abc`）が届くことがあるためである．データがないときは，何も変更せず，`/player` へリダイレクトして一覧を表示する．`hasNumber` は `final.js` にあり，3つのアプリで共通して使う．
+
 ### 4.1 一覧表示（GET /player）
 - パラメータ：なし
 - すること：配列 `player` をそのまま渡す
@@ -130,7 +134,7 @@ stateDiagram-v2
 ### 4.2 追加画面の表示（GET /player/create）
 - パラメータ：なし
 - すること：追加用のフォームへリダイレクトする
-- 表示するもの：`/public/player_new.html`．name・team・position・number・foot の入力欄と登録ボタンがあるフォーム．送信先は `POST /player`
+- 表示するもの：`/public/player_new.html`．name・team・position・number・foot の入力欄と登録ボタンがあるフォーム．送信先は `POST /player`．フォームの下に「一覧に戻る」リンク（`/player`）を置く
 
 ### 4.3 追加（POST /player）
 - パラメータ：リクエストボディ `req.body`（項目は下の表）
@@ -151,8 +155,8 @@ stateDiagram-v2
 
 ### 4.4 詳細表示（GET /player/:number）
 - パラメータ：パスパラメータ `req.params.number`（下の表）
-- すること：配列 `player` の `number` 番目のデータを取り出す
-- 表示するもの：`player_detail.ejs`．そのデータの全項目と，「編集」リンク（`/player/edit/:number`），「削除」リンク（`/player/confirm/:number`）
+- すること：配列 `player` の `number` 番目のデータを取り出す．番号のデータがないときは，一覧へリダイレクトする
+- 表示するもの：`player_detail.ejs`．そのデータの全項目と，「編集」リンク（`/player/edit/:number`），「削除」リンク（`/player/confirm/:number`），「一覧に戻る」リンク（`/player`）
 
 詳細表示で使うパラメータを次の表に示す．
 
@@ -164,8 +168,8 @@ stateDiagram-v2
 
 ### 4.5 編集画面の表示（GET /player/edit/:number）
 - パラメータ：パスパラメータ `req.params.number`（下の表）
-- すること：配列 `player` の `number` 番目のデータを取り出す
-- 表示するもの：`player_edit.ejs`．今の値が入った状態の入力欄と更新ボタン．送信先は `POST /player/update/:number`
+- すること：配列 `player` の `number` 番目のデータを取り出す．番号のデータがないときは，一覧へリダイレクトする
+- 表示するもの：`player_edit.ejs`．今の値が入った状態の入力欄と更新ボタン．送信先は `POST /player/update/:number`．フォームの下に「一覧に戻る」リンク（`/player`）を置く
 
 編集画面の表示で使うパラメータを次の表に示す．
 
@@ -177,7 +181,7 @@ stateDiagram-v2
 
 ### 4.6 更新（POST /player/update/:number）
 - パラメータ：パスパラメータ `req.params.number` と，リクエストボディ `req.body`（項目は下の表）
-- すること：配列 `player` の `number` 番目のデータの各項目を，フォームの値で書き換える．数値の項目の扱いは 4.3 と同じ
+- すること：配列 `player` の `number` 番目のデータの各項目を，フォームの値で書き換える．数値の項目の扱いは 4.3 と同じ．番号のデータがないときは，何も書き換えない
 - 表示するもの：`/player` へリダイレクトして一覧を表示する
 
 更新で送られるパラメータを次の表に示す．`:number` だけはURLに入り，ほかはフォームから送られる．
@@ -195,7 +199,7 @@ stateDiagram-v2
 
 ### 4.7 削除の確認画面の表示（GET /player/confirm/:number）
 - パラメータ：パスパラメータ `req.params.number`（下の表）
-- すること：配列 `player` の `number` 番目のデータを取り出す．ここではまだ消さない
+- すること：配列 `player` の `number` 番目のデータを取り出す．ここではまだ消さない．番号のデータがないときは，一覧へリダイレクトする
 - 表示するもの：`player_confirm.ejs`．消すデータの id と name（選手名），「削除する」リンク（`/player/delete/:number`），「やめる」リンク（詳細ページ `/player/:number` に戻る）
 
 削除の確認画面の表示で使うパラメータを次の表に示す．
@@ -208,7 +212,7 @@ stateDiagram-v2
 
 ### 4.8 削除（GET /player/delete/:number）
 - パラメータ：パスパラメータ `req.params.number`（下の表）
-- すること：配列 `player` から `number` 番目のデータを1件取り除く（`splice`）
+- すること：配列 `player` から `number` 番目のデータを1件取り除く（`splice`）．番号のデータがないときは，何も取り除かない
 - 表示するもの：`/player` へリダイレクトして一覧を表示する
 
 削除で使うパラメータを次の表に示す．

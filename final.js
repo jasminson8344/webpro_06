@@ -92,6 +92,16 @@ function toNumberOrNull(text) {
   return Number( text );
 }
 
+// URLの番号のデータが配列にあるかを確かめる（あれば true、なければ false）
+// URLは利用者が自由に書きかえられるので、番号を使う前に確かめる
+// 確かめないと、エラー画面になったり、splice が別のデータを消したりする
+function hasNumber(data, number) {
+  for( let i = 0; i < data.length; i++ ) {
+    if( number === String( i ) ) return true;
+  }
+  return false;
+}
+
 // ---------- サッカー選手管理（/player） ----------
 
 // 一覧表示
@@ -122,6 +132,10 @@ app.post("/player", (req, res) => {
 // 詳細表示
 app.get("/player/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( player, number ) ) {
+    res.redirect("/player");
+    return;
+  }
   const detail = player[ number ];
   res.render("player_detail", { number: number, data: detail });
 });
@@ -129,6 +143,10 @@ app.get("/player/:number", (req, res) => {
 // 編集画面の表示
 app.get("/player/edit/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( player, number ) ) {
+    res.redirect("/player");
+    return;
+  }
   const detail = player[ number ];
   res.render("player_edit", { number: number, data: detail });
 });
@@ -136,6 +154,10 @@ app.get("/player/edit/:number", (req, res) => {
 // 更新
 app.post("/player/update/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( player, number ) ) {
+    res.redirect("/player");
+    return;
+  }
   player[ number ].name = req.body.name;
   player[ number ].team = req.body.team;
   player[ number ].position = req.body.position;
@@ -147,13 +169,22 @@ app.post("/player/update/:number", (req, res) => {
 // 削除の確認画面の表示（ここではまだ消さない）
 app.get("/player/confirm/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( player, number ) ) {
+    res.redirect("/player");
+    return;
+  }
   const detail = player[ number ];
   res.render("player_confirm", { number: number, data: detail });
 });
 
 // 削除
 app.get("/player/delete/:number", (req, res) => {
-  player.splice( req.params.number, 1 );
+  const number = req.params.number;
+  if( !hasNumber( player, number ) ) {
+    res.redirect("/player");
+    return;
+  }
+  player.splice( number, 1 );
   res.redirect("/player");
 });
 
@@ -187,6 +218,10 @@ app.post("/7-11", (req, res) => {
 // 詳細表示
 app.get("/7-11/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( seven, number ) ) {
+    res.redirect("/7-11");
+    return;
+  }
   const detail = seven[ number ];
   res.render("seven_detail", { number: number, data: detail });
 });
@@ -194,6 +229,10 @@ app.get("/7-11/:number", (req, res) => {
 // 編集画面の表示
 app.get("/7-11/edit/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( seven, number ) ) {
+    res.redirect("/7-11");
+    return;
+  }
   const detail = seven[ number ];
   res.render("seven_edit", { number: number, data: detail });
 });
@@ -201,6 +240,10 @@ app.get("/7-11/edit/:number", (req, res) => {
 // 更新
 app.post("/7-11/update/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( seven, number ) ) {
+    res.redirect("/7-11");
+    return;
+  }
   seven[ number ].name = req.body.name;
   seven[ number ].price = Number( req.body.price );
   seven[ number ].kcal = toNumberOrNull( req.body.kcal );
@@ -213,13 +256,22 @@ app.post("/7-11/update/:number", (req, res) => {
 // 削除の確認画面の表示（ここではまだ消さない）
 app.get("/7-11/confirm/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( seven, number ) ) {
+    res.redirect("/7-11");
+    return;
+  }
   const detail = seven[ number ];
   res.render("seven_confirm", { number: number, data: detail });
 });
 
 // 削除
 app.get("/7-11/delete/:number", (req, res) => {
-  seven.splice( req.params.number, 1 );
+  const number = req.params.number;
+  if( !hasNumber( seven, number ) ) {
+    res.redirect("/7-11");
+    return;
+  }
+  seven.splice( number, 1 );
   res.redirect("/7-11");
 });
 
@@ -254,6 +306,10 @@ app.post("/champion", (req, res) => {
 // 詳細表示
 app.get("/champion/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( champion, number ) ) {
+    res.redirect("/champion");
+    return;
+  }
   const detail = champion[ number ];
   res.render("champion_detail", { number: number, data: detail });
 });
@@ -261,6 +317,10 @@ app.get("/champion/:number", (req, res) => {
 // 編集画面の表示
 app.get("/champion/edit/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( champion, number ) ) {
+    res.redirect("/champion");
+    return;
+  }
   const detail = champion[ number ];
   res.render("champion_edit", { number: number, data: detail });
 });
@@ -268,6 +328,10 @@ app.get("/champion/edit/:number", (req, res) => {
 // 更新
 app.post("/champion/update/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( champion, number ) ) {
+    res.redirect("/champion");
+    return;
+  }
   champion[ number ].name = req.body.name;
   champion[ number ].lane = req.body.lane;
   champion[ number ].type = req.body.type;
@@ -281,13 +345,22 @@ app.post("/champion/update/:number", (req, res) => {
 // 削除の確認画面の表示（ここではまだ消さない）
 app.get("/champion/confirm/:number", (req, res) => {
   const number = req.params.number;
+  if( !hasNumber( champion, number ) ) {
+    res.redirect("/champion");
+    return;
+  }
   const detail = champion[ number ];
   res.render("champion_confirm", { number: number, data: detail });
 });
 
 // 削除
 app.get("/champion/delete/:number", (req, res) => {
-  champion.splice( req.params.number, 1 );
+  const number = req.params.number;
+  if( !hasNumber( champion, number ) ) {
+    res.redirect("/champion");
+    return;
+  }
+  champion.splice( number, 1 );
   res.redirect("/champion");
 });
 
