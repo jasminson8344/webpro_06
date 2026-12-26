@@ -8,17 +8,13 @@
 <body>
   <h2>セブン‐イレブン商品一覧</h2>
   <table>
-    <tr><th>ID</th><th>商品名</th><th>税込価格（円）</th><th>カロリー（kcal）</th><th>カテゴリー</th><th>販売地域</th><th>自分の評価（1〜5）</th></tr>
+    <tr><th>ID</th><th>商品名</th><th>カテゴリー</th></tr>
     <% let number = 0 %>
     <% for( let row of data ) { %>
     <tr>
       <td><%= row.id %></td>
       <td><a href="/7-11/<%= number %>"><%= row.name %></a></td>
-      <td><%= row.price %></td>
-      <td><%= row.kcal %></td>
       <td><%= row.category %></td>
-      <td><%= row.area %></td>
-      <td><%= row.rating %></td>
     </tr>
     <% number += 1 %>
     <% } %>
