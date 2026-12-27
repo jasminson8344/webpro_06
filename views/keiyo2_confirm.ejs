@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>削除の確認</title>
+  <link rel="stylesheet" href="/public/final.css">
+</head>
+<body>
+  <h2>駅の削除の確認</h2>
+  <p>次のデータを本当に消しますか？</p>
+  <table>
+    <tr><th>駅コード</th><td><%= data.code %></td></tr>
+    <tr><th>駅名</th><td><%= data.name %></td></tr>
+  </table>
+  <a class="button delete" href="/keiyo2/delete/<%= number %>">削除する</a>
+  <a class="button" href="/keiyo2/<%= number %>">やめる</a>
+</body>
+</html>
