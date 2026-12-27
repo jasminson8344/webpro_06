@@ -176,7 +176,7 @@ function hasNumber(data, number) {
   return false;
 }
 
-// ---------- サッカー選手管理（/player） ----------
+// ---------- サッカー選手名鑑（/player） ----------
 
 // 一覧表示
 app.get("/player", (req, res) => {
@@ -263,7 +263,7 @@ app.get("/player/delete/:number", (req, res) => {
   res.redirect("/player");
 });
 
-// ---------- セブン‐イレブン商品管理（/7-11） ----------
+// ---------- セブン商品レビュー帳（/7-11） ----------
 
 // 一覧表示
 app.get("/7-11", (req, res) => {
@@ -351,7 +351,7 @@ app.get("/7-11/delete/:number", (req, res) => {
   res.redirect("/7-11");
 });
 
-// ---------- LoLキャラ管理（/champion） ----------
+// ---------- LoLチャンピオン（/champion） ----------
 
 // 一覧表示
 app.get("/champion", (req, res) => {

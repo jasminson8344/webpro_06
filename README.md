@@ -4,9 +4,9 @@ Webプログラミングの授業で使うリポジトリである．授業の�
 
 | アプリ | 内容 | URL |
 | --- | --- | --- |
-| サッカー選手管理 | 選手の情報を管理する | [http://localhost:8080/player](http://localhost:8080/player) |
-| セブン‐イレブン商品管理 | 商品の情報と評価を管理する | [http://localhost:8080/7-11](http://localhost:8080/7-11) |
-| LoLキャラ管理 | キャラの特徴と相性を管理する | [http://localhost:8080/champion](http://localhost:8080/champion) |
+| サッカー選手名鑑 | 選手の情報を管理する | [http://localhost:8080/player](http://localhost:8080/player) |
+| セブン商品レビュー帳 | 商品の情報と評価を管理する | [http://localhost:8080/7-11](http://localhost:8080/7-11) |
+| LoLチャンピオン | キャラの特徴と相性を管理する | [http://localhost:8080/champion](http://localhost:8080/champion) |
 
 3つとも `final.js` で動く．URLは，サーバを起動したパソコンで開ける．準備と起動の方法は，[管理者向け仕様書](docs/admin.md)の3章と4章に書いている．
 
@@ -16,8 +16,8 @@ Webプログラミングの授業で使うリポジトリである．授業の�
 
 | 読む人 | 仕様書 |
 | --- | --- |
-| 利用者 | [サッカー選手管理 使い方](docs/user.md) |
+| 利用者 | [サッカー選手名鑑 使い方](docs/user.md) |
 | 管理者 | [データ管理システム 管理者向け仕様書](docs/admin.md) |
-| 開発者 | [サッカー選手管理 開発者向け仕様書](docs/player.md) |
-| 開発者 | [セブン‐イレブン商品管理 開発者向け仕様書](docs/7-11.md) |
-| 開発者 | [LoLキャラ管理 開発者向け仕様書](docs/champion.md) |
+| 開発者 | [サッカー選手名鑑 開発者向け仕様書](docs/player.md) |
+| 開発者 | [セブン商品レビュー帳 開発者向け仕様書](docs/7-11.md) |
+| 開発者 | [LoLチャンピオン 開発者向け仕様書](docs/champion.md) |
